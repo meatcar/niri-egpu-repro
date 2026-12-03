@@ -1,7 +1,7 @@
 {
   description = "niri eGPU hot-remove repro";
 
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   inputs.niri = {
     url = "github:niri-wm/niri";
     inputs.nixpkgs.follows = "nixpkgs";
