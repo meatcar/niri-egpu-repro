@@ -1,6 +1,6 @@
 --- a/src/backend/tty.rs
 +++ b/src/backend/tty.rs
-@@ -784,8 +784,9 @@
+@@ -814,15 +814,18 @@
              // Software EGL devices (e.g., llvmpipe/softpipe) are rejected for now. They have some
              // problems (segfault on importing dmabufs from other renderers) and need to be
              // excluded from some places like DRM leasing.
@@ -11,3 +11,12 @@
                  "software EGL renderers are skipped"
              );
  
++            // NOTE: Patched for VM tests: software EGL has no render node, use the device's.
+             let render_node = egl_device
+                 .try_get_render_node()
+                 .ok()
+                 .flatten()
++                .or_else(|| node.node_with_type(NodeType::Render).and_then(Result::ok))
+                 .unwrap_or(node);
+             self.gpu_manager
+                 .as_mut()
