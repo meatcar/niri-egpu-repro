@@ -70,7 +70,7 @@
               print(f"=== {title} (exit {status}) ===\n{out}")
 
           def cmd(socket, cmd):
-              return f"NIRI_SOCKET={socket} {cmd}"
+              return f"export NIRI_SOCKET={socket}; {cmd}"
 
           count_outputs_cmd = "niri msg outputs | grep -c '^Output'"
 
