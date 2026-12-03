@@ -14,8 +14,8 @@
       pkgs = nixpkgs.legacyPackages.${system};
 
       # PCI slots for the two GPUs
-      gpu1 = "1e";
-      gpu2 = "1f";
+      gpu1 = "10";
+      gpu2 = "11";
 
       niri-vm = niri.packages.${system}.default.overrideAttrs (old: {
         patches = (old.patches or [ ]) ++ [
